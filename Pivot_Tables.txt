@@ -1,0 +1,90 @@
+Whenever you get a data first step is to convert it to the table. You can do that by hitting Ctrl+T. As soon as you do this you will the tabular data will be converted to table format
+
+Once it is converted to the table go to the Table Design Tab and click on Summarize with PivotTable option, Now you will see your table selected. It will ask for an option draw the pivot table to new worksheet or add it to existing worksheet.
+
+Once you click OK then a new worksheet will open up and you can see the field list view on the left side and below that we have the field area where you can add whatever aspects you want of the report such as Filters , Columns , Rows and Values
+
+Pivot table is like group by statement in SQL
+
+1) How many calls we are getting by customer
+Drag the customer ID into the rows field which will display each unique row and then drag the call number into values field which will bring in the count.
+
+Note-: To access the pivot table you should click on the area of the pivot table then only you will be able to access it.
+
+2) How satisfied our Customers? 
+We drag and drop the Sum of Satisfaction Rating on the Values section and since the ratings are a number so by default the pivot will do a SUM for it
+To change the function that is applied right click on the value and choose Summarize Values By->Average You can also select various other options depending upon the requirement
+
+3) Who are our top 10 customers? 
+We will create a new pivot table for this , we will drag the Customer ID to the rows and then we drag the purchase amount to the values so we will get the sum of purchase amount. To get the top 10 click on row labels filter and select the Top 10 and then you can select by Sum of Purchase Amount so top 10 will be displayed. You can also filter based on various conditions such as greater than ,less than etc.
+
+You can also sort your data by right clicking on the first value and then choose sort and select (sort from smallest to largest and largest to smallest)
+
+4) Top 10 customers for a specific representative?
+So to do this what we can do is in the above only we can add the representative as a filter and we will get an option on the top and using that filter we can choose our data such as R04,R03 etc to get our filtered data.
+
+The better option is to use slicers.
+
+To add slicers right click on the cell and choose Add Slicer a button kind of thing will appear you can select the representative you want
+
+You can also add graphs, you can select the value and click on Insert and then choose a graph. Suppose I choose a bar graph so as we change the representative the graph also changes accordingly.
+
+5) Call duration analysis
+
+So to analyze the duration of the call we will make another sheet and in that we will copy pivot table from some other sheet, you can also create a new pivot table
+
+Once done just keep the duration as rows and count the call number just to see how many calls had the same duration as mentioned. 
+
+Here it looks little clumsy and makes little sense so we further divide it to the range such as 2-10,10-20 etc so to make it better we will group them , we can do that by selecting few values and right click and click group option
+
+Once you do that those will be a group and an additional field will be added to the rows in pivot which represents the group. You can manually make groups and then remove the duration field
+
+But we have a issue here if any value is updated in the original table then it will not be reflected here. This will be added as a new group so this is the drawback of the group. If you want to see the groups again what you can do is put the duration field back into the rows again
+
+6) How busy was our call center in 2023?
+So to solve this we will have to add the date to the rows of pivot table and once added you can see that some extra rows will be added Days(Date of Call) and Months(Date of Call). So now you have to decide which you want so using Months is a better option
+
+To check the business of the call center you will have to look at the months distribution of calls.
+We just add the call number to values section and it will be show the count of each month for calls. Once done select a cell and click on Insert and then add a line chart to understand the trend
+
+You can also add the slicer on representative to understand how many calls are taken by each representative and in which month
+
+7) Year to Date Sales
+
+So this is nothing but running total which means har month pichle ka add hota jayega
+
+You an copy the previous pivot and paste it and the important point to note is that the slicers linked with previous pivot will also be copied so we need to make sure that correct values are selected.
+
+So now we need to remove the count and instead add a purchase amount. You can select the representative from the slicer and check each representative sales also.
+
+We can now look at the running total so to do that you can right click on a value and then select show values as and then you can select running total
+
+Note the slicer will still be attached
+
+You can add another column year which will tell the financial year you can use the below logic:
+=IF(MONTH(DATE_COLUMN)<=6,YEAR(DATE_COLUMN),YEAR(DATE_COLUMN)+1)
+
+Once we added the column then we will have to refresh the pivot table and then we can add it over the rows field
+But since we copied this pivot from the other pivot table it will be linked to the slicer and hence we can still see the filtered data based on representative
+
+8) Which days of the week are the busiest
+So to find out this what I have to do is I have to add a new column Day of the week and that can be easily added by below formula
+=TEXT(DAY_COLUMN,"DDDD) so we get the weekdays name rather than the number 
+
+Now you can create a new pivot table and then you can do the following:
+Drag the days of week in the rows and call of number in the values so you will get to know the total number of calls received on each day but better is to express this as a percentage
+
+Before that you can also look how many calls each representative made during the so to do that so you can drag the representative to the rows and then you can see the representative and each call made by representative
+
+You can look into the percentage that would help us understand very fast which day has the highest number of calls. So to do that you can select a value and right click and Show values as->% of running total
+
+9)Is there a link between call duration and satisfaction rating?
+So to solve this problem what will I have to do is lets divide our duration into buckets and to do that we will use below
+
+=IFS([@Duration]<=10,"Under 10 mins",[@Duration]<=30,"10 to 30 mins",[@Duration]<=60,"30 to 60 mins",[@Duration]<=120,"1 to 2 hours",TRUE,"More than 2 hours")
+
+You can also round of the rating and see how the data behaves 
+
+You can then insert the pivot table and then you can add duration bucket to rows and rating to columns and count of call number to values
+
+

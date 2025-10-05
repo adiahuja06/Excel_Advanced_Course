@@ -1,0 +1,56 @@
+1) Create a new sheet and name it as Customer_Center_Report
+2) We will learn how to join two tables in the excel so we have the data such that one is the customers data and the other is the call data to that first we insert a pivot and we check the Add this data to the Data Model option
+3) Rename that new sheet to Pivots
+4) Go to the PivotTable Analyze tab and choose the relationships option and then enter the details of the two tables the first one being the calls table with primary key as customer_id and the other being the customer table with customer_id as the primary key
+5) Go to the All option under the PivotTable Fields and you will be able to see both the tables
+
+
+We will be using DAX language to make some analysis. Right click on the table name under PivotTable Field and click on Add Measure. Enter the Measure Name and there you can use DAX to make analysis. This feature will only be enabled whenever we are using data model feature.
+
+=countrows(calls) ->this will count the number of rows in excel. Once you click OK you will see that this will add a Call Count Measure on your table
+
+Now we can also calculate the total purchase amount using the same way by adding measure
+=sum(calls[Purchase Amount])
+
+You can also show the total duration and average rating using below functions
+=sum(calls[Duration]) {this will give you the total duration}
+=average(calls[Satisfaction Rating])
+
+
+Now suppose we want to find the number of 5star ratings
+=CALCULATE([Call Count],calls[Rating ROunded]=5)
+So the Call Count is the DAX formula that we have created above and I am using that to filter out rows
+
+After that I will copy the pivot and what I want is that I want to use this pivot for the representatives. I will go to the table right click on the representative and choose add slicer which will add the slicer to it and will be specific to this pivot
+
+Now our basic dashboarding data is ready and what I will want is that I would want to place this data on the excel sheet
+
+So I will go to my main sheet which is Customer_Center_Report I will add a shape and in that row I will extract the data from the pivot sheet. But there can sometime be the formula which is getdata linking while doing it with pivot table but to remove that error you can go to pivottable analyze go to the PivotTable Name and choose options and choose Generate GetPivotData and untick it
+
+Once that is done now what can we do is we can add the data format it and and to select it as a group go to Home->Editing->Find&Select->Mouse Pointer comes up drag it to select the objects. Ctrl+C and Ctrl+V and change the cell accordingly to map the correct values
+
+You can copy the pivot of the individual representative and the slicer will be tagged along and make two pivots one for weekday call count and one for monthly count
+
+Using that select a value in pivot and make a graph and then you can do formatting by pasting it in main dashboard and then you can click ctrl+1 and format the graph according to your needs
+
+
+Since this is a data model we have created a relationship hence to insert a new pivot go to Insert->Pivot Table->From Data Model
+Now add the rep and the call count and amount we cannot make individual graph for this as above because pivot does not allow us to do that.
+So to do that we just copy the pivot table data and then we will draw the graph
+
+Now we need to know which rep is selected so that on selection we can see the graph of the rep. So create a new pivot from insert->From Data Model
+Right click on the slicer on the dashboard and then click on Report Connections and then choose this pivot. So whatever you select start appearing on the pivot and then make a column for selected pivot and in front of that put this column and now add another two columns such that if this matches with selected rep then only its amount should be visible. 
+
+to add this data to graph right click on graph and select data and then add data select column as the top column and select the values as rows
+
+Format to merge the graph and then move it to the dashboard
+
+
+Call Count based on region and gender
+
+Select the region from customer table and add to row and select gender and add to column and then add the count call to the values
+
+
+
+
+

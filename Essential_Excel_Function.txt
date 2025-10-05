@@ -1,0 +1,167 @@
+1) First Thing that we are going to do here is find the total salary and headcount of the department
+
+So we create a new excel sheet and in that we copy all the department row data and then we go to data tab and click on remove duplicates then we use the 
+
+COUNTIFS function 
+=COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2]...)
+so first it will check for criteria 1 if it satisfies then it take those rows and further check criteria 2 and then so on
+Let's say you have a list of sales data: 
+Column A: Product (e.g., Widget, Gadget)
+Column B: Region (e.g., North, South)
+Column C: Sales (e.g., 150, 200)
+To count the number of "Widget" sales in the "North" region that are over 100: =COUNTIFS(A2:A10, "Widget", B2:B10, "North", C2:C10, ">100").
+
+=COUNTIFS(Staff[Department],B3) 
+
+Now to calculate the total salary of each department we will use SUMIFS
+
+=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)
+
+=SUMIFS(Staff[Salary],Staff[Department],B3) then you can double click on that cell of the column
+
+
+You can also use AVGIFS in the similar way
+=AVERAGEIFS(Staff[Salary],Staff[Department],B3) ->this will give us an insight the approximate salary of each employee
+
+Challenge for you 
+Can you find out the permanent headcount also
+COUNTIFS(Staff[Department],B5,Staff[Employee type],"Permanent")
+
+2) Employees with more than 100k salary
+The first option is to go to the respective column and filter the data and click on down arrow and number filter and then choose greater than 100000
+
+The second one is as below
+=FILTER(array, include, [if_empty]).
+ 
+array: The range of cells containing your data. 
+include: A Boolean (True/False) array of the same height or width as your array, specifying which rows to keep. 
+[if_empty]: (Optional) What to display if no rows meet the criteria. 
+
+In our Excel we used below:
+=FILTER(Staff,Staff['Salary']>100000)
+
+As soon as we hit enter all the filtered data will come
+
+So if you want to get the headers too you can do the below
+=Staff[#Headers] and then you can hit enter and you will get all the header rows
+
+
+Now suppose you want only few columns in your data after filtering
+=CHOOSECOLS(FILTER(Staff,Staff[Salary]>F53),1,2,3,5,6)
+
+So now we can use CHOOSECOLS which will helps us to bring print only the columns which are necessary and you can pass the data.
+
+You can also bring the respective headers by using below option
+=CHOOSECOLS(Staff[#Headers],1,2,3,5,6)
+
+3) Female with Salary greater than 100k
+
+=FILTER(Staff,(Staff[Salary]>C2)*(Staff[Gender]="Female"))
+
+So whenever you have multiple conditions then you have to multiply those using the brackets
+
+Challenge: Find the female employees who have salary greater than 100000 and have joined after 2020
+=FILTER(Staff[[Emp ID]:[Start Date]],(Staff[Salary]>C25)*(Staff[Gender]="Female")*(YEAR(Staff[Start Date])>=2020))
+
+Staff[[Emp ID]:[Start Date]]->Instead of using CHOOSECOLS you can specify the columns that you want using this but here it will always come in order if you want random columns then you can choose CHOOSECOLS
+
+You can also bring a specific column using filter not necessary to bring all of them
+=FILTER(Staff[Salary],(Staff[Gender]="Female")) {This will now bring the salary column only}
+
+4) Lowest ,highest and top 5 salary values
+So you can find the minimum salary by using =min(Staff[Salary]) and you can find the max salary by using =max(Salary[Staff])
+
+To find the top 5 salary values you can use the LARGE function in excel
+=LARGE(Staff[Salary],1) {This will give me the highest salary}
+=LARGE(Staff[Salary],2)
+=LARGE(Staff[Salary],3)
+=LARGE(Staff[Salary],4)
+=LARGE(Staff[Salary],5)
+The above is the order in which you can get the top 5 salaries
+
+
+Sorting the table using sort function only applicable in excel 365
+=SORT(Staff[Salary])
+The above function will return the rows of the salary sorted in ascending order, to the sorting in descending order use below excel function
+=SORT(Staff[Salary],,-1) the middle parameter is of the index
+
+Now if you want only 5 entries then you can use
+=TAKE(SORT(Staff[Salary],,-1),5)
+
+So now to get the min and max salary of the male employees only we can use below
+=minifs(staff[salary],staff[gender],'Male') {This will bring the the minimum salary underlying the condition)
+=maxifs(staff[salary],staff[gender],'Male') {This will being the maximum salary fulfilling the condition) 
+
+Now to get for female you can use above
+
+Suppose Now I need salary of top 5 male employees
+=LARGE(FILTER(Staff[Salary],Staff[Gender]="Male"),1)  {You can also use SORT and Take function to achieve this but with large you will have to use 1,2,3,4,5 separately or store it in cell to make it dynamic}
+=TAKE(SORT(FILTER(Staff[Salary],Staff[Gender]="Male"),,-1),5)
+
+
+5) List of all departments
+We can use unique function which will bring the unique values in the order they are in the excel sheet
+=UNIQUE(Staff[Department])
+
+Now if you want to sort it in ascending or descending order as per your requirements you can do that as well
+=SORT(UNIQUE(Staff[Department])
+
+Suppose now you want count of these 
+=COUTNA(B4#)
+
+So counta is used to count all the values for string any kind of data type, adding # at the end is for dynamic counting as if the number of rows increase then that will also be accommodated)
+
+
+6) VLOOKUP and Index
+So VLOOKUP is used to find a value from some other sheet or from the dataset available
+=VLOOKUP(<Value to be found>,From where it is to be found,Column to print once found,FALSE)
+
+FALSE here represents the exact match whereas TRUE represents the similar match
+=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])
+
+So the Absolute reference to the cell is when we don't want to change the row as well as column in our values as we move down or right or left
+$C$4 adding dollar sign will make sure that this column is static
+
+Look at the excel sheet to get more insights
+
+If there is no matching value then it will give us error
+
+7) XLOOKUP
+
+XLOOKUP helps you to find the data from the other table
+=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])
+
+lookup_value: The value you want to search for. 
+lookup_array: The range or array where Excel will search for the lookup_value. 
+return_array: The range or array from which you want to return a corresponding value. 
+[if_not_found] (Optional): A value to return if the lookup_value is not found. If omitted, an #N/A error is returned. 
+[match_mode] (Optional): Specifies the type of match: 
+0 (default): Exact match. 
+-1: Exact match, or the next smaller item if no exact match is found. 
+1: Exact match, or the next larger item if no exact match is found. 
+2: Wildcard match (using * for any number of characters and ? for a single character). 
+[search_mode] (Optional): Specifies the search direction: 
+1 (default): Search from first to last. 
+-1: Search from last to first (reverse search). 
+2: Binary search (requires lookup_array to be sorted in ascending order). 
+-2: Binary search (requires lookup_array to be sorted in descending order).
+
+The advantage of XLOOKUP is that instead of returning a single column you can return multiple values 
+
+Challenge:Find all employees with 120,000 Salary(Pending)
+
+8) Complex Formula: Highest Salary Person
+=XLOOKUP(MAX(Staff[Salary]),Staff[Salary],Staff[First Name]&" "&Staff[Last name])
+
+The above can be used to find the Highest Salary Person and & can be used for concatenation
+
+=FILTER(Staff[First Name]&" "&Staff[Last name],Staff[Salary]=MAX(Staff[Salary]))
+The Filter Function can be used to bring all values and the column values can be concatenated in the same way as we did in VLOOKUP
+
+Now to print them in a single line we can use textjoin
+TEXTJOIN(",",,FILTER(Staff[First Name]&" "&Staff[Last name],Staff[Salary]=MAX(Staff[Salary])))
+=TEXTJOIN(delimiter, ignore_empty, text1, [text2], ...)
+
+Here the delimiter can be the value with which you want to separate the values when joined and by default if we leave blank it will not consider the empty values and the text will be joined whatever we pass
+
+

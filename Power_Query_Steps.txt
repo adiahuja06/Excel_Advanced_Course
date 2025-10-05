@@ -1,0 +1,40 @@
+1) Open excel
+2) Go to Data tab in that you will be able to see all the power query options
+3) Under the get and transform data choose click on get data you will be able to various options such as from file, from azure, from database, from power platform then there is one option from web choose that
+4) Add the URL from which you want to load the data click OK and you will get the 2020 Summer Olympics Medal Table 
+5) Once that is done we would like to clean the data 
+6) Click on the Transform data button which will open the Power Query Editor which will help us to transform the data
+7) The main area is divided into three parts 1st one is which contains query(which we call as tables) the one you select you will be able to see it on 2nd area the third area tells us what we have done on table(operations)
+
+Cleaning the data after loading it
+
+1) Make sure the column names are correct if not then we move it to header area(Go on the home button and click use first row as headers)
+2) You can change the name of the column by double clicking on it and then correct the name and press enter
+3) Also look for abnormalities in data such as null values, asterisk or any other missing values which needs to be catered
+4) So to do that click on the top of the column which you feel is an abnormality all the values will be selected and right click on that you will see various options such as replace duplicates, replace values , transform data(text,JSON,lower,upper,TRIM etc), change type choose whichever is feasible
+5) The rank column has NULL values hence we select that and click on transform and click on fill(down) which means where ever we have NULL it will take the upper column value
+6) If you have numeric column make sure there data type is a number do that select the columns and values right click and choose change type and select whole number or any other number related data type decimal number , whole number , currency , percentage
+7) To perform operation on two columns select them by pressing ctrl and then go to add columns click on standard and choose divide you can also perform various other options dependin g upon your need
+8) Under View tab you can choose query settings and there you can see all the operations that are performed , you can repeat all that on the table
+9) Once you are sure of the operations click on Home and click close and load which will open the excel
+10) This is a dynamic table if something changes on the main source come back to excel and right click and choose refresh
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Using staff data
+Load the file 
+1) Go to the data ->Get data->From File->From Excel workbook {You can load data using various type of files such as CSV,XML,JSON,PDF etc}
+2) Click on your table and then click transform data
+3) Observe the data and write all the abnormalities that you can find in each row such as null values or any other values
+4) We can see NULL in the gender,??? in department, some dates are right aligned and left aligned telling that there is something wrong with the data type, there are some names in data which have spaces
+5) So right click on the name column and transform and then choose trim(remove right and left spaces it is advisable you apply this on text fields)
+6) Now for the gender you can hover over the column (green bar) and it will show you the valid and empty values you can directly remove them it is not advisable to remove these values, rather you can replace them(null->missing) this way when we load it into excel we can do further checks
+7) replace the ??? with the value engineering
+8) So for salary we can see some columns are 0 and NULL we can either remove them but that will impact other rows or we can just filter them
+9) You can split your column into two halves select the column under transform tab click split column and choose by delimeter and then you can choose space , tab etc and by left,right or outermost option and save
+10) Now coming on to salary we want to divide our column into three categories under 50k, 50-100k and more than 100k so make sure these are first in the right data type and these kind of column are called conditional column when you click that you can enter conditions based on your requirements
+11) For the date columns you can perform various operations, you can click on add column tab and then you can select date column , click on date option there you will see various options, in our case since we want to calculate the age of employee so we select age(present date- given date days)
+
+If my source file changes from where i load the data if i make changes there it will replicate here you can come here right click and choose refresh
+
